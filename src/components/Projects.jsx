@@ -73,7 +73,13 @@ function Projects({ content, language }) {
 
       <div className="project-list">
         {projectList.map((project, index) => (
-          <article className={`project-entry project-entry-${project.id}`} key={project.id}>
+          <article
+            className={`project-entry project-entry-${project.id}`}
+            id={project.id}
+            aria-labelledby={`${project.id}-title`}
+            tabIndex={-1}
+            key={project.id}
+          >
             <header className="project-topline metadata">
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span>{project.category}</span>
@@ -81,7 +87,7 @@ function Projects({ content, language }) {
             </header>
             <div className="project-layout">
               <div className="project-copy">
-                <h3>{project.title}</h3>
+                <h3 id={`${project.id}-title`}>{project.title}</h3>
                 <p className="project-description">{project.description}</p>
                 <p className="project-stack" aria-label={content.stackLabel}>
                   {project.techStack.join("  ·  ")}

@@ -374,6 +374,12 @@ function PortfolioAssistant({ language }) {
     schedule(() => setCharacterState("talking"), 650);
   };
 
+  const handleProjectLink = (event) => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      closeAssistant();
+    }
+  };
+
   const handlePointerDown = (event) => {
     const state = drag.current;
     if (event.button !== 0 || !event.isPrimary || state.activePointerId !== null) {
@@ -515,9 +521,9 @@ function PortfolioAssistant({ language }) {
           <p>{copy.answers.projects}</p>
           <div className="assistant-project-list">
             {orderedProjects.slice(0, 3).map((project) => (
-              <button key={project.title} type="button" onClick={() => handleSectionAction("#projects")}>
+              <a key={project.id} href={`#${project.id}`} onClick={handleProjectLink}>
                 {project.title}
-              </button>
+              </a>
             ))}
           </div>
           <button className="assistant-action" type="button" onClick={() => handleSectionAction("#projects")}>

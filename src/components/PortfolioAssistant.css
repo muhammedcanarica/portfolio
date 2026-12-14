@@ -184,7 +184,7 @@
 
 .assistant-option,
 .assistant-action,
-.assistant-project-list button,
+.assistant-project-list a,
 .assistant-follow-up button {
   min-height: 44px;
   border: 1px solid var(--line);
@@ -206,7 +206,7 @@
 
 .assistant-option:hover,
 .assistant-action:hover,
-.assistant-project-list button:hover,
+.assistant-project-list a:hover,
 .assistant-follow-up button:hover,
 .assistant-header button:hover {
   border-color: var(--muted);
@@ -235,9 +235,10 @@
   margin-top: 12px;
 }
 
-.assistant-project-list button {
+.assistant-project-list a {
+  display: flex;
+  align-items: center;
   padding: 8px 10px;
-  text-align: left;
 }
 
 .assistant-area-list {
