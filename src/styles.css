@@ -223,10 +223,13 @@ h2 {
 }
 
 h3 {
+  max-width: 100%;
   margin: 0;
   font-size: clamp(2.8rem, 6vw, 6rem);
+  font-size: min(clamp(2.8rem, 6vw, 6rem), 14cqi);
   letter-spacing: -0.06em;
   line-height: 0.9;
+  overflow-wrap: anywhere;
 }
 
 .hero {
@@ -313,24 +316,21 @@ h3 {
   transform: translate(2px, -2px);
 }
 
-.section-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
-  align-items: end;
-  gap: 64px;
-  margin-bottom: clamp(70px, 9vw, 110px);
+.section.projects-section {
+  padding-block-start: clamp(54px, 7vw, 96px);
 }
 
-.section-note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
+.projects-title {
+  margin-block-end: clamp(24px, 4vw, 44px);
 }
 
 .project-entry {
   padding-block: clamp(44px, 6vw, 78px);
   border-top: 1px solid var(--line);
+}
+
+.project-entry:first-child {
+  padding-block-start: clamp(24px, 4vw, 48px);
 }
 
 .project-entry:last-child {
@@ -345,7 +345,7 @@ h3 {
   color: var(--muted);
 }
 
-.project-topline span:last-child {
+.project-status {
   color: var(--text);
   text-align: right;
 }
@@ -358,6 +358,7 @@ h3 {
 }
 
 .project-copy {
+  container-type: inline-size;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -630,18 +631,6 @@ h3 {
   line-height: 1.72;
 }
 
-.about-detail {
-  max-width: 650px;
-  margin-top: 54px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.about-detail p {
-  margin: 0;
-  color: var(--text);
-}
-
 .about-portrait {
   margin: 0;
 }
@@ -779,19 +768,10 @@ main:focus {
     grid-row: 1;
   }
 
-  .section-heading,
   .about-section,
   .skills-section,
   .contact-body {
     grid-template-columns: 1fr;
-  }
-
-  .section-heading {
-    align-items: start;
-  }
-
-  .section-note {
-    max-width: 520px;
   }
 
   .project-layout,
@@ -852,6 +832,7 @@ main:focus {
 
   h3 {
     font-size: clamp(2.6rem, 14vw, 4.2rem);
+    font-size: min(clamp(2.6rem, 14vw, 4.2rem), 14cqi);
   }
 
   .hero {
@@ -885,11 +866,6 @@ main:focus {
     padding-block: 86px;
   }
 
-  .section-heading {
-    gap: 32px;
-    margin-bottom: 62px;
-  }
-
   .project-entry {
     padding-block: 48px;
   }
@@ -899,7 +875,7 @@ main:focus {
     gap: 8px 12px;
   }
 
-  .project-topline span:last-child {
+  .project-status {
     grid-column: 2;
     text-align: left;
   }

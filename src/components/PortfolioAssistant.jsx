@@ -3,6 +3,7 @@ import { assistantContent } from "../data/assistantContent.js";
 import { contactLinks } from "../data/contactLinks.js";
 import { content } from "../data/content.js";
 import { projects } from "../data/projects.js";
+import { getAssistantThrowVelocity, startAssistantGesture, trackAssistantGesture } from "./assistantGesture.js";
 import "./PortfolioAssistant.css";
 
 const assistantAssetPath = `${import.meta.env.BASE_URL}assets/chatbot/`;
@@ -15,11 +16,18 @@ const characterImages = {
   talking: `${assistantAssetPath}talking.png`,
   happy: `${assistantAssetPath}happy.png`,
   bye: `${assistantAssetPath}bye.png`,
-  dragging: `${assistantAssetPath}dragging.png`,
+  dragging: `${assistantAssetPath}dragging-no-cursor.png`,
+  wave: `${assistantAssetPath}greeting.png`,
+  thrown: `${assistantAssetPath}dragging-no-cursor.png`,
+  sick: `${assistantAssetPath}motion-sick.png`,
+  sad: `${assistantAssetPath}sad-after-bump.png`,
 };
 
 const DRAG_THRESHOLD = 4;
 const SAFE_MARGIN = 12;
+// Upper back of the dragging sprite, in fractions of its image square.
+const dragAnchor = { x: 0.64, y: 0.52 };
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const clamp = (value, minimum, maximum) =>
   Math.max(minimum, Math.min(value, maximum));
@@ -28,6 +36,8 @@ function PortfolioAssistant({ language }) {
   const copy = assistantContent[language];
   const siteContent = content[language];
   const timers = useRef([]);
+  const reactionTimer = useRef(null);
+  const throwFrame = useRef(null);
   const assistantRef = useRef(null);
   const mascotRef = useRef(null);
   const panelRef = useRef(null);
@@ -39,12 +49,13 @@ function PortfolioAssistant({ language }) {
     activePointerId: null,
     x: 0,
     y: 0,
+    rotation: 0,
     hasMoved: false,
     lastPointerX: 0,
     startPointerX: 0,
     startPointerY: 0,
-    startX: 0,
-    startY: 0,
+    gesture: null,
+    isQueasy: false,
   });
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -52,10 +63,9 @@ function PortfolioAssistant({ language }) {
   const [selectedQuestion, setSelectedQuestion] = useState(null);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [reaction, setReaction] = useState(null);
 
-  const getMascotSize = () =>
-    mascotRef.current?.getBoundingClientRect().width ??
-    (window.innerWidth <= 720 ? 82 : 108);
+  const getMascotSize = () => mascotRef.current?.offsetWidth ?? 0;
 
   const clampPosition = (x, y) => {
     const mascotSize = getMascotSize();
@@ -94,7 +104,7 @@ function PortfolioAssistant({ language }) {
     assistant.style.setProperty("--assistant-panel-offset-y", `${panelY - y}px`);
   };
 
-  const applyVisualState = ({ x, y, rotation = 0, scale = 1 }) => {
+  const applyVisualState = ({ x, y, rotation }) => {
     const assistant = assistantRef.current;
     if (!assistant) {
       return;
@@ -102,7 +112,6 @@ function PortfolioAssistant({ language }) {
 
     assistant.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     assistant.style.setProperty("--assistant-drag-rotation", `${rotation.toFixed(2)}deg`);
-    assistant.style.setProperty("--assistant-drag-scale", scale.toFixed(3));
     updatePanelPosition(x, y);
   };
 
@@ -113,6 +122,70 @@ function PortfolioAssistant({ language }) {
     } catch {
       // Position persistence is optional when browser storage is unavailable.
     }
+  };
+
+  const showReaction = (name, duration = 0) => {
+    window.clearTimeout(reactionTimer.current);
+    reactionTimer.current = null;
+    setReaction(name);
+    if (duration > 0) {
+      reactionTimer.current = window.setTimeout(() => {
+        reactionTimer.current = null;
+        setReaction(null);
+      }, duration);
+    }
+  };
+
+  const stopThrow = () => {
+    if (throwFrame.current === null) {
+      return;
+    }
+
+    window.cancelAnimationFrame(throwFrame.current);
+    throwFrame.current = null;
+    drag.current.rotation = 0;
+    applyVisualState(drag.current);
+    savePosition();
+  };
+
+  const throwAssistant = (velocity) => {
+    const state = drag.current;
+    const startX = state.x;
+    const targetX = clampPosition(velocity < 0 ? 0 : window.innerWidth, state.y).x;
+    const duration = clamp(Math.abs(targetX - startX) / Math.abs(velocity) * 1400, 150, 620);
+
+    const hitWall = () => {
+      throwFrame.current = null;
+      state.x = targetX;
+      state.rotation = 0;
+      applyVisualState(state);
+      assistantRef.current?.style.setProperty("--assistant-recoil-x", velocity < 0 ? "12px" : "-12px");
+      savePosition();
+      showReaction("sad", 2200);
+    };
+
+    if (prefersReducedMotion()) {
+      hitWall();
+      return;
+    }
+
+    showReaction("thrown");
+    state.rotation = Math.sign(velocity) * 15;
+    applyVisualState(state);
+    const startedAt = performance.now();
+    const advanceThrow = (time) => {
+      const progress = clamp((time - startedAt) / duration, 0, 1);
+      if (progress >= 1) {
+        hitWall();
+        return;
+      }
+
+      const eased = 1 - (1 - progress) ** 2;
+      state.x = startX + (targetX - startX) * eased;
+      applyVisualState(state);
+      throwFrame.current = window.requestAnimationFrame(advanceThrow);
+    };
+    throwFrame.current = window.requestAnimationFrame(advanceThrow);
   };
 
   const schedule = (callback, delay) => {
@@ -129,6 +202,12 @@ function PortfolioAssistant({ language }) {
   };
 
   useEffect(() => {
+    for (const pose of ["dragging", "sick", "sad"]) {
+      const image = new Image();
+      image.src = characterImages[pose];
+    }
+    showReaction("wave", 1550);
+
     let savedPosition;
     try {
       savedPosition = JSON.parse(sessionStorage.getItem("portfolio-assistant-position"));
@@ -150,6 +229,10 @@ function PortfolioAssistant({ language }) {
     applyVisualState(drag.current);
 
     const handleViewportChange = () => {
+      if (throwFrame.current !== null) {
+        stopThrow();
+        showReaction(null);
+      }
       const position = clampPosition(drag.current.x, drag.current.y);
       drag.current.x = position.x;
       drag.current.y = position.y;
@@ -161,6 +244,11 @@ function PortfolioAssistant({ language }) {
 
     return () => {
       clearTimers();
+      window.clearTimeout(reactionTimer.current);
+      if (throwFrame.current !== null) {
+        window.cancelAnimationFrame(throwFrame.current);
+        throwFrame.current = null;
+      }
       window.removeEventListener("resize", handleViewportChange);
       window.removeEventListener("orientationchange", handleViewportChange);
     };
@@ -222,6 +310,8 @@ function PortfolioAssistant({ language }) {
   }, [isOpen]);
 
   const openAssistant = () => {
+    stopThrow();
+    showReaction(null);
     clearTimers();
     setShowTooltip(false);
     setIsClosing(false);
@@ -235,6 +325,8 @@ function PortfolioAssistant({ language }) {
       return;
     }
 
+    stopThrow();
+    showReaction(null);
     clearTimers();
     mascotRef.current?.focus({ preventScroll: true });
     setIsClosing(true);
@@ -272,7 +364,7 @@ function PortfolioAssistant({ language }) {
   const handleSectionAction = (sectionId) => {
     setCharacterState("happy");
     document.querySelector(sectionId)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
     schedule(() => setCharacterState("talking"), 650);
   };
@@ -289,14 +381,16 @@ function PortfolioAssistant({ language }) {
     }
 
     event.currentTarget.setPointerCapture(event.pointerId);
+    stopThrow();
+    showReaction(null);
     suppressClick.current = false;
     state.activePointerId = event.pointerId;
     state.hasMoved = false;
     state.startPointerX = event.clientX;
     state.startPointerY = event.clientY;
     state.lastPointerX = event.clientX;
-    state.startX = state.x;
-    state.startY = state.y;
+    state.gesture = startAssistantGesture(event.clientX, event.timeStamp);
+    state.isQueasy = false;
   };
 
   useEffect(() => {
@@ -317,17 +411,22 @@ function PortfolioAssistant({ language }) {
         setIsDragging(true);
       }
 
+      if (!state.isQueasy && trackAssistantGesture(state.gesture, event.clientX, event.timeStamp)) {
+        state.isQueasy = true;
+        showReaction("queasy");
+      }
       event.preventDefault();
-      const position = clampPosition(state.startX + offsetX, state.startY + offsetY);
+      const mascotSize = getMascotSize();
+      const position = clampPosition(
+        event.clientX - mascotSize * dragAnchor.x,
+        event.clientY - mascotSize * dragAnchor.y,
+      );
       const horizontalVelocity = event.clientX - state.lastPointerX;
       state.x = position.x;
       state.y = position.y;
       state.lastPointerX = event.clientX;
-      applyVisualState({
-        ...state,
-        rotation: clamp(horizontalVelocity * 0.45, -5, 5),
-        scale: 0.97,
-      });
+      state.rotation = clamp(horizontalVelocity * 0.85, -12, 12);
+      applyVisualState(state);
     };
 
     const finishPointerInteraction = (event) => {
@@ -340,8 +439,22 @@ function PortfolioAssistant({ language }) {
       setIsDragging(false);
       if (state.hasMoved) {
         suppressClick.current = true;
+        state.rotation = 0;
+        applyVisualState(state);
+        if (event.type === "pointerup") {
+          if (state.isQueasy) {
+            showReaction("sick", 1600);
+          } else {
+            const velocity = getAssistantThrowVelocity(state.gesture, event.timeStamp);
+            if (velocity) {
+              throwAssistant(velocity);
+              return;
+            }
+          }
+        } else if (state.isQueasy) {
+          showReaction(null);
+        }
         savePosition();
-        window.requestAnimationFrame(() => applyVisualState(drag.current));
       }
     };
 
@@ -374,7 +487,7 @@ function PortfolioAssistant({ language }) {
 
   const isThinking = selectedQuestion && characterState === "thinking";
   const responseIsReady = selectedQuestion && !isThinking;
-  const displayedCharacterState = isDragging ? "dragging" : characterState;
+  const displayedCharacterState = isDragging ? "dragging" : (reaction ?? characterState);
   const orderedProjects = [...projects[language]].sort(
     (firstProject, secondProject) =>
       (firstProject.priority ?? 99) - (secondProject.priority ?? 99),
@@ -477,6 +590,7 @@ function PortfolioAssistant({ language }) {
     <aside
       ref={assistantRef}
       className={`portfolio-assistant${isDragging ? " assistant-dragging" : ""}`}
+      data-queasy={reaction === "queasy" || undefined}
       aria-label={copy.heading}
     >
       {showTooltip && !isOpen && <span className="assistant-tooltip">{copy.tooltip}</span>}
@@ -523,6 +637,7 @@ function PortfolioAssistant({ language }) {
       <button
         ref={mascotRef}
         className={`assistant-mascot assistant-mascot-${displayedCharacterState}`}
+        style={{ "--assistant-drag-anchor": `${dragAnchor.x * 100}% ${dragAnchor.y * 100}%` }}
         type="button"
         onClick={handleMascotClick}
         onPointerDown={handlePointerDown}

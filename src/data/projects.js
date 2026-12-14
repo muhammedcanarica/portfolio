@@ -4,7 +4,7 @@ const asset = (name) => `${import.meta.env.BASE_URL}assets/projects/${name}`;
 const shared = {
   netscope: {
     id: "netscope",
-    priority: 1,
+    priority: 4,
     title: "NetScope",
     techStack: [".NET 10", "React", "SNMP", "SignalR"],
     image: {
@@ -16,7 +16,7 @@ const shared = {
   },
   camerbound: {
     id: "camerbound",
-    priority: 2,
+    priority: 5,
     title: "CamerBound",
     techStack: ["Python", "PySide6", "OpenVINO", "PaddleOCR", "SQLite"],
     image: {
@@ -31,7 +31,7 @@ const shared = {
   },
   atlantis: {
     id: "atlantis",
-    priority: 3,
+    priority: 1,
     title: "Project Atlantis",
     techStack: ["Unity 6", "C#", "URP", "Blender"],
     image: {
@@ -43,7 +43,7 @@ const shared = {
   },
   dungeonweaver: {
     id: "dungeonweaver",
-    priority: 4,
+    priority: 3,
     title: "DungeonWeaver",
     techStack: ["Unity 6", "C#", "UPM", "Tilemap"],
     image: {
@@ -55,7 +55,7 @@ const shared = {
   },
   ruilay: {
     id: "ruilay",
-    priority: 5,
+    priority: 2,
     title: "Ruilay",
     techStack: ["Unity 6", "C#", "ScriptableObject", "BFS"],
     image: {
@@ -120,7 +120,6 @@ export const projects = {
   tr: [
     makeProject(shared.netscope, {
       category: "Ağ izleme sistemi",
-      status: "Aktif proje",
       description: "ICMP ve SNMP izleme, gerçek zamanlı SignalR güncellemeleri, olay yönetimi, LLDP topolojisi ve yapılandırma geçmişini tek bir uygulamada birleştiren üreticiden bağımsız ağ operasyon projesi.",
       imageAlt: "NetScope için ağ anahtarını, bağlı cihazları ve yeşil ışıkla vurgulanan veri akışını gösteren illüstrasyon",
     }, trLinks),
@@ -164,7 +163,6 @@ export const projects = {
   en: [
     makeProject(shared.netscope, {
       category: "Network monitoring system",
-      status: "Active project",
       description: "A vendor-neutral network operations project combining ICMP and SNMP monitoring, realtime SignalR updates, incident management, LLDP topology and configuration history in one application.",
       imageAlt: "NetScope illustration of a network switch, connected devices, and data flow highlighted in green",
     }, enLinks),

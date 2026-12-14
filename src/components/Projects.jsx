@@ -69,13 +69,7 @@ function Projects({ content, language }) {
 
   return (
     <section className="section projects-section" id="projects" aria-labelledby="projects-title">
-      <header className="section-heading">
-        <div>
-          <p className="eyebrow">{content.eyebrow}</p>
-          <h2 id="projects-title">{content.title}</h2>
-        </div>
-        <p className="section-note">{content.note}</p>
-      </header>
+      <h2 className="projects-title" id="projects-title">{content.title}</h2>
 
       <div className="project-list">
         {projectList.map((project, index) => (
@@ -83,7 +77,7 @@ function Projects({ content, language }) {
             <header className="project-topline metadata">
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span>{project.category}</span>
-              <span>{project.status}</span>
+              {project.status && <span className="project-status">{project.status}</span>}
             </header>
             <div className="project-layout">
               <div className="project-copy">

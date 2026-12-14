@@ -5,9 +5,6 @@ function About({ content }) {
         <p className="eyebrow">{content.eyebrow}</p>
         <h2 id="about-title">{content.title}</h2>
         {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <div className="about-detail">
-          <p>{content.detail}</p>
-        </div>
       </div>
       <figure className="about-portrait">
         <img
