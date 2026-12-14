@@ -26,7 +26,7 @@ export const content = {
     projects: {
       eyebrow: "01 / Seçilmiş çalışmalar",
       title: "Fikirden uygulamaya.",
-      note: "Ağ araçları, görüntü işleme ve oynanabilir dünyalar. Üzerinde çalıştığım altı proje.",
+      note: "Ağ araçları, görüntü işleme ve oynanabilir dünyalar. Üzerinde çalıştığım yedi proje.",
       stackLabel: "Kullanılan teknolojiler",
       imageLabel: "Proje görüntüsü",
     },
@@ -39,7 +39,6 @@ export const content = {
       ],
       photoAlt: "Muhammed Can Arıca'nın fotoğrafı",
       photoCaption: "Muhammed Can Arıca / Türkiye",
-      detailLabel: "Çalışma biçimim",
       detail: "Küçük başla. Çalıştır. Test et. Geliştir.",
     },
     skills: {
@@ -81,7 +80,7 @@ export const content = {
     projects: {
       eyebrow: "01 / Selected work",
       title: "From idea to application.",
-      note: "Network tools, computer vision and playable worlds. Six projects I've been working on.",
+      note: "Network tools, computer vision and playable worlds. Seven projects I've been working on.",
       stackLabel: "Technologies used",
       imageLabel: "Project image",
     },
@@ -94,7 +93,6 @@ export const content = {
       ],
       photoAlt: "Portrait of Muhammed Can Arıca",
       photoCaption: "Muhammed Can Arıca / Türkiye",
-      detailLabel: "How I work",
       detail: "Start small. Build. Test. Iterate.",
     },
     skills: {

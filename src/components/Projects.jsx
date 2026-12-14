@@ -92,13 +92,15 @@ function Projects({ content, language }) {
                 <p className="project-stack" aria-label={content.stackLabel}>
                   {project.techStack.join("  ·  ")}
                 </p>
-                <div className="project-links">
-                  {project.links.map((link) => (
-                    <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                      <span>{link.label}</span><span className="link-arrow" aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
+                {project.links.length > 0 && (
+                  <div className="project-links">
+                    {project.links.map((link) => (
+                      <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                        <span>{link.label}</span><span className="link-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
               <ProjectVisual project={project} content={content} />
             </div>

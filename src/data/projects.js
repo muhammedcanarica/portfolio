@@ -7,6 +7,11 @@ const shared = {
     priority: 1,
     title: "NetScope",
     techStack: [".NET 10", "React", "SNMP", "SignalR"],
+    image: {
+      src: asset("netscope-illustration.jpg"),
+      width: 1729,
+      height: 910,
+    },
     links: [{ href: `${githubBaseUrl}/NetworkMonitor` }],
   },
   camerbound: {
@@ -24,21 +29,33 @@ const shared = {
       { href: `${githubBaseUrl}/CamerBound` },
     ],
   },
+  atlantis: {
+    id: "atlantis",
+    priority: 3,
+    title: "Project Atlantis",
+    techStack: ["Unity 6", "C#", "URP", "Blender"],
+    image: {
+      src: asset("project-atlantis-illustration.jpg"),
+      width: 1727,
+      height: 911,
+    },
+    links: [],
+  },
   dungeonweaver: {
     id: "dungeonweaver",
-    priority: 3,
+    priority: 4,
     title: "DungeonWeaver",
     techStack: ["Unity 6", "C#", "UPM", "Tilemap"],
     image: {
-      src: asset("dungeonweaver-locked-room.png"),
-      width: 915,
-      height: 436,
+      src: asset("dungeonweaver-illustration.jpg"),
+      width: 1726,
+      height: 911,
     },
     links: [{ href: `${githubBaseUrl}/dungeon-weaver` }],
   },
   ruilay: {
     id: "ruilay",
-    priority: 4,
+    priority: 5,
     title: "Ruilay",
     techStack: ["Unity 6", "C#", "ScriptableObject", "BFS"],
     image: {
@@ -53,9 +70,14 @@ const shared = {
   },
   airtune: {
     id: "airtune",
-    priority: 5,
+    priority: 6,
     title: "AirTune",
     techStack: ["React", "TypeScript", "MediaPipe", "Web Audio API"],
+    image: {
+      src: asset("airtune-illustration.jpg"),
+      width: 1727,
+      height: 911,
+    },
     links: [
       { href: "https://muhammedcanarica.github.io/airtune/", kind: "demo" },
       { href: `${githubBaseUrl}/airtune` },
@@ -63,9 +85,14 @@ const shared = {
   },
   wimmia: {
     id: "wimmia",
-    priority: 6,
+    priority: 7,
     title: "Wimmia",
     techStack: ["Unity 6", "C#", "Cinemachine", "Input System"],
+    image: {
+      src: asset("wimmia-illustration.jpg"),
+      width: 1729,
+      height: 910,
+    },
     links: [{ href: `${githubBaseUrl}/Wimmia` }],
   },
 };
@@ -95,8 +122,7 @@ export const projects = {
       category: "Ağ izleme sistemi",
       status: "Aktif proje",
       description: "ICMP ve SNMP izleme, gerçek zamanlı SignalR güncellemeleri, olay yönetimi, LLDP topolojisi ve yapılandırma geçmişini tek bir uygulamada birleştiren üreticiden bağımsız ağ operasyon projesi.",
-      flow: ["ICMP / SNMP", ".NET API", "SignalR", "React arayüz"],
-      flowLabel: "Canlı veri akışı",
+      imageAlt: "NetScope için ağ anahtarını, bağlı cihazları ve yeşil ışıkla vurgulanan veri akışını gösteren illüstrasyon",
     }, trLinks),
     makeProject(shared.camerbound, {
       category: "Masaüstü görüntü işleme",
@@ -104,11 +130,17 @@ export const projects = {
       description: "ENTRY ve EXIT kamera akışlarında plaka algılama, yerel OCR ve kayıt yönetimini birleştiren Windows uygulaması. Kamera kalibrasyonu, rol yönetimi ve yerel veri saklama akışlarını içeriyor.",
       imageAlt: "CamerBound plaka tanıma projesi için kamera ve plaka görseli",
     }, trLinks),
+    makeProject(shared.atlantis, {
+      category: "Su altı kazı ve otomasyon oyunu",
+      status: "Geliştirme aşamasında",
+      description: "Deniz canlılarıyla kum kazdığın, kumu gemiye teslim edip kazancınla canlılarını geliştirdiğin sakin bir su altı oyunu. Hedef, kazıyı zamanla otomatikleştirerek kumun altındaki Atlantis’i ortaya çıkarmak.",
+      imageAlt: "Project Atlantis illüstrasyonunda Kazıcı Yengeç ve Emici Salyangoz, kumla örtülü taş kemerin önünde kazı yapıyor",
+    }, trLinks),
     makeProject(shared.dungeonweaver, {
       category: "Procedural generation paketi",
       status: "Unity paketi",
       description: "Aynı seed ile tekrar üretilebilir oda, graph, koridor, kapı ve encounter planları oluşturan Unity 6 paketi. Yeniden kullanılabilir Core katmanı oynanabilir örnekten ayrı tutuluyor.",
-      imageAlt: "DungeonWeaver tarafından üretilmiş kilitli odalı zindan düzeni",
+      imageAlt: "DungeonWeaver için taş odaları, koridorları ve mor ışıklı kilitli kapıyı gösteren zindan illüstrasyonu",
     }, trLinks),
     makeProject(shared.ruilay, {
       category: "2D mobil bulmaca",
@@ -120,12 +152,13 @@ export const projects = {
       category: "Etkileşimli web deneyi",
       status: "Canlı demo",
       description: "Webcam ile gerçek zamanlı el takibini tarayıcı tabanlı ses üretimiyle birleştiriyor. MediaPipe hareket verilerini Web Audio API kontrollerine dönüştürüyor.",
-      signal: ["el hareketi", "ses perdesi", "ses seviyesi"],
+      imageAlt: "AirTune için el hareketinin ses dalgasına dönüşmesini gösteren illüstrasyon",
     }, trLinks),
     makeProject(shared.wimmia, {
       category: "2D gameplay prototipi",
       status: "Aktif prototip",
       description: "Akıcı hareket, savaş, düşman davranışları, kamera geçişleri, çevre mekanikleri ve boss karşılaşmaları üzerine geliştirilen modüler Unity gameplay prototipi.",
+      imageAlt: "Wimmia için su altında mor ahtapot boss’a doğru atılan mavi vatoz karakterini gösteren illüstrasyon",
     }, trLinks),
   ],
   en: [
@@ -133,8 +166,7 @@ export const projects = {
       category: "Network monitoring system",
       status: "Active project",
       description: "A vendor-neutral network operations project combining ICMP and SNMP monitoring, realtime SignalR updates, incident management, LLDP topology and configuration history in one application.",
-      flow: ["ICMP / SNMP", ".NET API", "SignalR", "React interface"],
-      flowLabel: "Live data flow",
+      imageAlt: "NetScope illustration of a network switch, connected devices, and data flow highlighted in green",
     }, enLinks),
     makeProject(shared.camerbound, {
       category: "Desktop computer vision",
@@ -142,11 +174,17 @@ export const projects = {
       description: "A Windows application combining plate detection, local OCR and record management across ENTRY and EXIT camera feeds, with camera calibration, role management and local data storage.",
       imageAlt: "Camera and license plate artwork for the CamerBound recognition project",
     }, enLinks),
+    makeProject(shared.atlantis, {
+      category: "Underwater excavation and automation game",
+      status: "In development",
+      description: "A cozy underwater game where you dig sand with sea creatures, deliver it to your ship, and use the proceeds to upgrade your companions. The goal is to gradually automate excavation and uncover Atlantis beneath the sand.",
+      imageAlt: "Project Atlantis illustration of the Digger Crab and Suction Snail excavating sand in front of a partially buried stone arch",
+    }, enLinks),
     makeProject(shared.dungeonweaver, {
       category: "Procedural generation package",
       status: "Unity package",
       description: "A Unity 6 package that generates reproducible rooms, graphs, corridors, doors and encounter plans from the same seed. Its reusable Core layer stays separate from the playable sample.",
-      imageAlt: "A locked-room dungeon layout generated by DungeonWeaver",
+      imageAlt: "DungeonWeaver illustration showing stone chambers, corridors, and a locked gate lit in violet",
     }, enLinks),
     makeProject(shared.ruilay, {
       category: "2D mobile puzzle",
@@ -158,12 +196,13 @@ export const projects = {
       category: "Interactive web experiment",
       status: "Live demo",
       description: "Combines realtime webcam hand tracking with browser-based sound generation, mapping MediaPipe movement data to Web Audio API controls.",
-      signal: ["hand movement", "pitch", "volume"],
+      imageAlt: "AirTune illustration of a sound wave emerging from a hand gesture marked by tracking points",
     }, enLinks),
     makeProject(shared.wimmia, {
       category: "2D gameplay prototype",
       status: "Active prototype",
       description: "A modular Unity gameplay prototype focused on responsive movement, combat, enemy behavior, camera transitions, environmental mechanics and boss encounters.",
+      imageAlt: "Wimmia illustration of a blue ray character dashing toward a purple octopus boss underwater",
     }, enLinks),
   ],
 };

@@ -6,7 +6,7 @@ Muhammed Can Arıca'nın seçilmiş yazılım ve oyun projelerini sunan, Türkç
 
 ## İçerik
 
-- NetScope, CamerBound, DungeonWeaver, Ruilay, AirTune ve Wimmia için proje sunumları
+- NetScope, CamerBound, Project Atlantis, DungeonWeaver, Ruilay, AirTune ve Wimmia için proje sunumları
 - Hakkımda, teknolojiler ve iletişim bölümleri
 - Türkçe ve İngilizce dil desteği
 - İndirilebilir CV
@@ -45,7 +45,7 @@ A bilingual personal portfolio presenting selected software and game projects by
 
 ### Content
 
-- Project presentations for NetScope, CamerBound, DungeonWeaver, Ruilay, AirTune and Wimmia
+- Project presentations for NetScope, CamerBound, Project Atlantis, DungeonWeaver, Ruilay, AirTune and Wimmia
 - About, technologies and contact sections
 - Turkish and English language support
 - Downloadable CV

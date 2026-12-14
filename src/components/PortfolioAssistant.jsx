@@ -18,7 +18,7 @@ const characterImages = {
   dragging: `${assistantAssetPath}dragging.png`,
 };
 
-const DRAG_THRESHOLD = 0;
+const DRAG_THRESHOLD = 4;
 const SAFE_MARGIN = 12;
 
 const clamp = (value, minimum, maximum) =>
@@ -283,11 +283,13 @@ function PortfolioAssistant({ language }) {
   };
 
   const handlePointerDown = (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
+    const state = drag.current;
+    if (event.button !== 0 || !event.isPrimary || state.activePointerId !== null) {
       return;
     }
 
-    const state = drag.current;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    suppressClick.current = false;
     state.activePointerId = event.pointerId;
     state.hasMoved = false;
     state.startPointerX = event.clientX;
@@ -295,7 +297,6 @@ function PortfolioAssistant({ language }) {
     state.lastPointerX = event.clientX;
     state.startX = state.x;
     state.startY = state.y;
-    setIsDragging(true);
   };
 
   useEffect(() => {
@@ -341,25 +342,25 @@ function PortfolioAssistant({ language }) {
         suppressClick.current = true;
         savePosition();
         window.requestAnimationFrame(() => applyVisualState(drag.current));
-        window.setTimeout(() => {
-          suppressClick.current = false;
-        }, 0);
       }
     };
 
+    const mascot = mascotRef.current;
+    mascot?.addEventListener("lostpointercapture", finishPointerInteraction);
     window.addEventListener("pointermove", handlePointerMove, { passive: false });
     window.addEventListener("pointerup", finishPointerInteraction);
     window.addEventListener("pointercancel", finishPointerInteraction);
 
     return () => {
+      mascot?.removeEventListener("lostpointercapture", finishPointerInteraction);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", finishPointerInteraction);
       window.removeEventListener("pointercancel", finishPointerInteraction);
     };
   }, []);
 
-  const handleMascotClick = () => {
-    if (suppressClick.current) {
+  const handleMascotClick = (event) => {
+    if (event.detail > 0 && suppressClick.current) {
       suppressClick.current = false;
       return;
     }
@@ -530,7 +531,7 @@ function PortfolioAssistant({ language }) {
         aria-controls={isOpen ? "portfolio-assistant-panel" : undefined}
       >
         <span className="assistant-mascot-body">
-          <img src={characterImages[displayedCharacterState] ?? characterImages.idle} alt="" aria-hidden="true" />
+          <img src={characterImages[displayedCharacterState] ?? characterImages.idle} alt="" aria-hidden="true" draggable={false} />
         </span>
       </button>
     </aside>

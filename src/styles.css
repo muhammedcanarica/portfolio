@@ -631,17 +631,10 @@ h3 {
 }
 
 .about-detail {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 24px;
   max-width: 650px;
   margin-top: 54px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-}
-
-.about-detail span {
-  color: var(--muted);
 }
 
 .about-detail p {
@@ -949,11 +942,6 @@ main:focus {
 
   .about-section {
     gap: 58px;
-  }
-
-  .about-detail {
-    grid-template-columns: 1fr;
-    gap: 10px;
   }
 
   .about-portrait {

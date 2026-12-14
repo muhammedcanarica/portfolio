@@ -6,7 +6,6 @@ function About({ content }) {
         <h2 id="about-title">{content.title}</h2>
         {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <div className="about-detail">
-          <span className="metadata">{content.detailLabel}</span>
           <p>{content.detail}</p>
         </div>
       </div>
